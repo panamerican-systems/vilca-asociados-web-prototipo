@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoema Inmobiliaria – Catálogo de Propiedades (Vista Previa)</title>
+  <link rel="stylesheet" href="../general/css/global.css">
+  <script src="../general/js/head.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F2537',
+            'navy-light': '#1B3B56',
+            gold: '#C59B27',
+            'gold-dark': '#A8821D',
+            surface: '#F8FAFC',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F8FAFC; color: #1E293B; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <header id="site-header"></header>
+
+  <!-- HERO COMPACTO -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-navy via-[#16364F] to-navy-light text-white py-12 sm:py-16 px-4 sm:px-6">
+    <div class="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-gold/15 blur-3xl"></div>
+    <div class="max-w-6xl mx-auto relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div class="max-w-2xl">
+        <span class="inline-block rounded-full bg-gold/20 border border-gold/40 text-[#F3D06E] text-xs font-semibold uppercase tracking-wider px-3.5 py-1 mb-4">
+          Vista Previa • Catálogo Dinámico
+        </span>
+        <h1 class="text-white text-3xl sm:text-4xl font-extrabold leading-tight mb-3">
+          Propiedades verificadas en <span class="text-[#F3D06E]">Arequipa</span>
+        </h1>
+        <p class="text-white/85 text-sm sm:text-base">
+          Filtra por ubicación, rango de precio o disponibilidad. Cada inmueble cuenta con revisión legal y acompañamiento hasta la entrega.
+        </p>
+      </div>
+      <!-- Resumen rápido de inventario -->
+      <div class="flex flex-wrap gap-3 text-xs font-semibold">
+        <div class="rounded-xl bg-white/10 border border-white/15 px-4 py-2.5 text-center">
+          <p id="statDisponibles" class="text-xl font-extrabold text-emerald-300">0</p>
+          <p class="text-white/75">Disponibles</p>
+        </div>
+        <div class="rounded-xl bg-white/10 border border-white/15 px-4 py-2.5 text-center">
+          <p id="statApartadas" class="text-xl font-extrabold text-amber-300">0</p>
+          <p class="text-white/75">Apartadas</p>
+        </div>
+        <div class="rounded-xl bg-white/10 border border-white/15 px-4 py-2.5 text-center">
+          <p id="statVendidas" class="text-xl font-extrabold text-rose-300">0</p>
+          <p class="text-white/75">Vendidas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CATÁLOGO: BUSCADOR + FILTROS -->
+  <main id="catalogo" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- Panel de Filtros y Buscador -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 mb-8">
+      <!-- Pestañas de Estado -->
+      <div class="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-slate-100" role="tablist" aria-label="Filtrar por estado">
+        <button type="button" data-status="todas" class="status-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-bold transition bg-navy text-white">
+          Todas
+        </button>
+        <button type="button" data-status="disponible" class="status-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Disponibles
+        </button>
+        <button type="button" data-status="apartada" class="status-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Apartadas
+        </button>
+        <button type="button" data-status="vendida" class="status-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Vendidas
+        </button>
+      </div>
+
+      <!-- Buscador + Ubicación + Precio -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+        <div class="lg:col-span-5">
+          <label for="searchInput" class="block text-xs font-bold text-navy uppercase tracking-wide mb-1.5">Buscar propiedad</label>
+          <div class="relative">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Ej. departamento, casa, Yanahuara, ZOE-001..."
+              class="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-sm focus:border-gold focus:outline-none"
+            >
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <label for="locationFilter" class="block text-xs font-bold text-navy uppercase tracking-wide mb-1.5">Ubicación</label>
+          <select id="locationFilter" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-gold focus:outline-none">
+            <option value="todas">Todas las zonas</option>
+            <option value="Yanahuara">Yanahuara</option>
+            <option value="Cayma">Cayma</option>
+            <option value="Cercado">Cercado</option>
+            <option value="Cerro Colorado">Cerro Colorado</option>
+            <option value="José Luis Bustamante">J. L. Bustamante y Rivero</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-3">
+          <label for="priceFilter" class="block text-xs font-bold text-navy uppercase tracking-wide mb-1.5">Precio máximo (USD)</label>
+          <select id="priceFilter" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-gold focus:outline-none">
+            <option value="9999999">Cualquier presupuesto</option>
+            <option value="60000">Hasta $60,000</option>
+            <option value="100000">Hasta $100,000</option>
+            <option value="150000">Hasta $150,000</option>
+            <option value="250000">Hasta $250,000</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-1">
+          <button id="clearFiltersBtn" type="button" class="w-full rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-600 font-semibold text-xs py-2.5 px-3 transition" title="Limpiar filtros">
+            Limpiar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contador de resultados -->
+    <div class="flex items-center justify-between mb-5">
+      <p id="resultsCount" class="text-sm font-semibold text-slate-600">Mostrando 0 propiedades</p>
+      <span class="text-[11px] text-slate-400">Datos de muestra listos para conectar a Supabase</span>
+    </div>
+
+    <!-- Grid de Propiedades -->
+    <div id="propertiesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Estado vacío -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+      <p class="text-navy font-bold text-lg mb-1">No encontramos propiedades con esos filtros</p>
+      <p class="text-slate-500 text-sm mb-4">Prueba ampliando el presupuesto o limpiando el buscador.</p>
+      <button id="emptyResetBtn" type="button" class="rounded-lg bg-navy hover:bg-navy-light text-white font-semibold text-sm px-5 py-2.5 transition">
+        Ver todas las propiedades
+      </button>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../general/js/header.js"></script>
+  <script src="../general/js/footer.js"></script>
+  <script>
+    // =========================================================================
+    // DATOS DE MUESTRA (Luego se reemplaza por consulta a Supabase)
+    // =========================================================================
+    const PROPERTIES = [
+      {
+        code: 'ZOE-001',
+        title: 'Departamento moderno en Yanahuara',
+        type: 'Departamento',
+        location: 'Yanahuara',
+        price: 92000,
+        area: '108 m²',
+        beds: 3,
+        status: 'disponible',
+        img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        code: 'ZOE-002',
+        title: 'Casa amplia con cochera en Cayma',
+        type: 'Casa',
+        location: 'Cayma',
+        price: 185000,
+        area: '220 m²',
+        beds: 4,
+        status: 'disponible',
+        img: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        code: 'ZOE-003',
+        title: 'Terreno urbano listo para construir',
+        type: 'Terreno',
+        location: 'Cerro Colorado',
+        price: 48000,
+        area: '160 m²',
+        beds: 0,
+        status: 'apartada',
+        img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        code: 'ZOE-004',
+        title: 'Local comercial en avenida principal',
+        type: 'Local Comercial',
+        location: 'Cercado',
+        price: 145000,
+        area: '130 m²',
+        beds: 0,
+        status: 'disponible',
+        img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        code: 'ZOE-005',
+        title: 'Mini departamento cerca a parque',
+        type: 'Departamento',
+        location: 'José Luis Bustamante',
+        price: 54000,
+        area: '62 m²',
+        beds: 2,
+        status: 'vendida',
+        img: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        code: 'ZOE-006',
+        title: 'Dúplex con terraza panorámica',
+        type: 'Departamento',
+        location: 'Cayma',
+        price: 128000,
+        area: '145 m²',
+        beds: 3,
+        status: 'apartada',
+        img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const STATUS_META = {
+      disponible: {
+        label: 'Disponible',
+        badgeClass: 'bg-emerald-600 text-white',
+        btnText: 'Consultar por WhatsApp',
+        btnDisabled: false
+      },
+      apartada: {
+        label: 'Apartada',
+        badgeClass: 'bg-amber-500 text-white',
+        btnText: 'Avisarme si se libera',
+        btnDisabled: false
+      },
+      vendida: {
+        label: 'Vendida',
+        badgeClass: 'bg-rose-600 text-white',
+        btnText: 'Propiedad vendida',
+        btnDisabled: true
+      }
+    };
+
+    const grid = document.getElementById('propertiesGrid');
+    const emptyState = document.getElementById('emptyState');
+    const resultsCount = document.getElementById('resultsCount');
+    const searchInput = document.getElementById('searchInput');
+    const locationFilter = document.getElementById('locationFilter');
+    const priceFilter = document.getElementById('priceFilter');
+    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+    const emptyResetBtn = document.getElementById('emptyResetBtn');
+    const statusTabs = document.querySelectorAll('.status-tab');
+
+    let currentStatus = 'todas';
+
+    // Contadores del Hero
+    document.getElementById('statDisponibles').textContent = PROPERTIES.filter(p => p.status === 'disponible').length;
+    document.getElementById('statApartadas').textContent = PROPERTIES.filter(p => p.status === 'apartada').length;
+    document.getElementById('statVendidas').textContent = PROPERTIES.filter(p => p.status === 'vendida').length;
+
+    function formatPrice(value) {
+      return '$' + Number(value).toLocaleString('en-US');
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const loc = locationFilter.value;
+      const maxPrice = Number(priceFilter.value);
+
+      const filtered = PROPERTIES.filter((p) => {
+        const matchStatus = currentStatus === 'todas' || p.status === currentStatus;
+        const matchLoc = loc === 'todas' || p.location === loc;
+        const matchPrice = p.price <= maxPrice;
+        const matchQuery = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.location.toLowerCase().includes(q) ||
+          p.type.toLowerCase().includes(q) ||
+          p.code.toLowerCase().includes(q);
+        return matchStatus && matchLoc && matchPrice && matchQuery;
+      });
+
+      resultsCount.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'propiedad' : 'propiedades'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map((p) => {
+        const meta = STATUS_META[p.status];
+        const waMsg = encodeURIComponent(`Hola, me interesa la propiedad *${p.code} – ${p.title}* (${p.location}, ${formatPrice(p.price)}).`);
+        const waUrl = `https://api.whatsapp.com/send/?phone=51958504445&text=${waMsg}`;
+
+        return `
+          <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="relative h-48 overflow-hidden bg-slate-200">
+              <img
+                src="${p.img}"
+                alt="${p.title}"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300 ${p.status === 'vendida' ? 'grayscale opacity-80' : ''}"
+                onerror="this.src='https://placehold.co/800x480/0F2537/F3D06E?text=${encodeURIComponent(p.code)}'"
+              >
+              <span class="absolute top-3 left-3 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide shadow ${meta.badgeClass}">
+                ${meta.label}
+              </span>
+              <span class="absolute bottom-3 right-3 rounded-lg bg-navy/90 text-white px-2.5 py-1 text-[11px] font-bold">
+                ${p.code}
+              </span>
+            </div>
+
+            <div class="p-5 flex flex-col flex-1">
+              <p class="text-xs font-semibold text-gold-dark mb-1">${p.type} • ${p.location}</p>
+              <h3 class="font-bold text-navy text-base leading-snug mb-3">${p.title}</h3>
+
+              <div class="flex items-center gap-4 text-xs text-slate-500 mb-4 pb-4 border-b border-slate-100">
+                <span>${p.area}</span>
+                ${p.beds > 0 ? `<span>• ${p.beds} dorm.</span>` : '<span>• Uso comercial/libre</span>'}
+              </div>
+
+              <div class="mt-auto flex items-center justify-between gap-3 mb-4">
+                <span class="text-xl font-extrabold text-navy">${formatPrice(p.price)}</span>
+                <span class="text-[11px] text-slate-400">USD ref.</span>
+              </div>
+
+              ${meta.btnDisabled
+                ? `<button type="button" disabled class="w-full rounded-xl bg-slate-100 text-slate-400 font-semibold text-xs py-3 cursor-not-allowed">${meta.btnText}</button>`
+                : `<a href="${waUrl}" target="_blank" rel="noopener" class="w-full text-center rounded-xl ${p.status === 'apartada' ? 'bg-amber-500 hover:bg-amber-600' : 'bg-[#25D366] hover:bg-[#1EBE5A]'} text-white font-bold text-xs py-3 transition shadow-sm">${meta.btnText}</a>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetAll() {
+      currentStatus = 'todas';
+      searchInput.value = '';
+      locationFilter.value = 'todas';
+      priceFilter.value = '9999999';
+      statusTabs.forEach((btn) => {
+        const active = btn.dataset.status === 'todas';
+        btn.className = active
+          ? 'status-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-bold transition bg-navy text-white'
+          : 'status-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      render();
+    }
+
+    statusTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        currentStatus = tab.dataset.status;
+        statusTabs.forEach((btn) => {
+          const active = btn === tab;
+          btn.className = active
+            ? 'status-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-bold transition bg-navy text-white'
+            : 'status-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        render();
+      });
+    });
+
+    searchInput.addEventListener('input', render);
+    locationFilter.addEventListener('change', render);
+    priceFilter.addEventListener('change', render);
+    clearFiltersBtn.addEventListener('click', resetAll);
+    emptyResetBtn.addEventListener('click', resetAll);
+
+    render();
+  </script>
+</body>
+</html>

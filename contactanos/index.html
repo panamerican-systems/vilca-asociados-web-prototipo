@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contáctanos – Vilca y Asociados</title>
+  <meta name="description" content="Comunícate con Vilca & Asociados en Arequipa. Asesoría legal especializada en derecho civil, penal, inmobiliario, administrativo y remates judiciales.">
+  <link rel="stylesheet" href="../general/css/global.css">
+  <link rel="stylesheet" href="css/contactanos.css">
+  <script src="../general/js/head.js"></script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="page-badge">Atención Directa • Cercado de Arequipa</span>
+        <h1>Contáctanos</h1>
+        <p>
+          Cuéntanos brevemente tu caso legal o consulta inmobiliaria y te conectaremos directamente con el especialista indicado vía WhatsApp.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container contact-grid">
+
+        <div class="form-card">
+          <h2>Envíanos tu consulta</h2>
+          <p class="form-card__sub">Completa los datos para iniciar una conversación directa y segura con nuestro equipo.</p>
+
+          <form id="contactWaForm" novalidate>
+            <div class="va-field">
+              <label for="va-nombre" class="va-label">Nombre <span class="va-req">*</span></label>
+              <input id="va-nombre" name="nombre" type="text" class="va-input" placeholder="Ej. María Fernanda Torres" autocomplete="name" required>
+              <span id="va-nombre-msg" class="va-helper va-helper--error" hidden></span>
+            </div>
+
+            <div class="va-field">
+              <label for="va-contacto" class="va-label">Contacto alternativo (opcional)</label>
+              <input id="va-contacto" name="contacto" type="text" class="va-input" placeholder="Teléfono para llamadas, correo o medio alterno">
+              <span class="va-helper">Útil si tu número de llamadas es distinto al de WhatsApp o prefieres otro medio.</span>
+            </div>
+
+            <div class="va-field">
+              <label for="va-especialidad" class="va-label">Especialidad <span class="va-req">*</span></label>
+                <select id="va-especialidad" name="especialidad" class="va-select" required>
+                  <option value="" selected disabled>Selecciona una especialidad...</option>
+                  <option value="Remates Judiciales e Inversiones">Remates Judiciales e Inversiones</option>
+                  <option value="Zoema Inmobiliaria (Comprar / Vender)">Zoema Inmobiliaria (Comprar / Vender)</option>
+                  <option value="Capacitaciones / Cursos">Capacitaciones / Cursos</option>
+                  <option value="Derecho Civil">Derecho Civil</option>
+                  <option value="Derecho Penal">Derecho Penal</option>
+                  <option value="Derecho Inmobiliario">Derecho Inmobiliario</option>
+                  <option value="Derecho Administrativo">Derecho Administrativo</option>
+                  <option value="No estoy seguro / Otro tema legal">No estoy seguro / Otro tema legal</option>
+                </select>
+              <span id="va-esp-msg" class="va-helper va-helper--error" hidden></span>
+            </div>
+
+            <div class="va-field">
+              <label for="va-caso" class="va-label">
+                Queremos saber más sobre ti: cuéntanos un poco sobre tu caso <span class="va-req">*</span>
+              </label>
+              <textarea id="va-caso" name="caso" rows="5" class="va-textarea" placeholder="Cuéntanos qué está pasando, por qué elegiste esta especialidad y qué necesitas resolver. No pegues enlaces; los detalles o documentos los conversamos directo en el chat." required></textarea>
+              <span id="va-caso-msg" class="va-helper va-helper--error" hidden></span>
+            </div>
+
+            <button type="submit" class="btn btn--whatsapp">
+              Enviar consulta por WhatsApp
+            </button>
+
+            <p class="form-privacy-note">
+              Al enviar tus datos aceptas nuestra <a href="../politica-de-privacidad/">Política de Privacidad</a>.
+            </p>
+          </form>
+        </div>
+
+        <aside class="info-stack">
+          <div class="info-card">
+            <h3 class="info-card__title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Canales Directos
+            </h3>
+            <p>WhatsApp y llamadas: <a href="tel:+51958504445">958 504 445</a></p>
+            <p>Correo: <a href="mailto:estudiojuridicovilcayasociados@gmail.com">estudiojuridicovilcayasociados@gmail.com</a></p>
+          </div>
+
+          <div class="info-card">
+            <h3 class="info-card__title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Sede Arequipa
+            </h3>
+            <p>Av. La Paz 409-A, 3er piso, oficina 301</p>
+            <p>Cercado de Arequipa, Perú</p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../general/js/header.js"></script>
+  <script src="../general/js/footer.js"></script>
+  <script src="js/contactanos.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada (404) – Vilca y Asociados</title>
+  <meta name="description" content="La ruta solicitada no existe o fue movida. Regresa a Remates Judiciales, Capacitaciones o contacta a Vilca y Asociados.">
+  <link rel="stylesheet" href="css/global.css">
+  <script src="js/head.js"></script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <main class="not-found-page">
+    <div class="container">
+      <div class="not-found-card">
+        <span class="not-found-code">Error 404</span>
+        <h1>Esta ruta no existe o cambió de lugar</h1>
+        <p class="not-found-lead">
+          Si venías buscando un expediente, un remate o una sección de <strong>Vilca &amp; Asociados</strong>, no te preocupes: aquí tienes los accesos directos para retomar sin perder tiempo.
+        </p>
+
+        <p class="not-found-path" id="requestedPathWrap" hidden>
+          Ruta intentada: <code id="requestedPath"></code>
+        </p>
+
+        <div class="not-found-actions">
+          <a href="../remates-judiciales/" class="btn btn--accent">Ir a Remates Judiciales</a>
+          <a href="../" class="btn btn--outline-navy">Volver al inicio</a>
+          <a href="../capacitaciones/" class="btn btn--outline-navy">Ver capacitaciones</a>
+        </div>
+
+        <div class="not-found-help">
+          <span>¿Necesitas ubicar un remate o agendar una cita?</span>
+          <a
+            href="https://api.whatsapp.com/send/?phone=51958504445&text=Hola%2C%20llegu%C3%A9%20a%20una%20p%C3%A1gina%20no%20encontrada%20en%20Vilca%20%26%20Asociados%20y%20me%20gustar%C3%ADa%20que%20me%20ayuden."
+            target="_blank"
+            rel="noopener"
+            class="not-found-wa"
+          >
+            Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/header.js"></script>
+  <script src="js/footer.js"></script>
+  <script>
+    (function () {
+      const wrap = document.getElementById('requestedPathWrap');
+      const codeEl = document.getElementById('requestedPath');
+      if (!wrap || !codeEl) return;
+
+      const path = window.location.pathname;
+      if (path && path !== '/' && !path.endsWith('/404.html')) {
+        codeEl.textContent = path;
+        wrap.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capacitaciones y Masterclasses – Vilca &amp; Asociados</title>
+  <link rel="stylesheet" href="../general/css/global.css">
+  <script src="../general/js/head.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F2537',
+            'navy-light': '#1B3B56',
+            gold: '#C59B27',
+            'gold-dark': '#A8821D',
+            surface: '#F8FAFC',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F8FAFC; color: #1E293B; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <header id="site-header"></header>
+
+  <!-- =========================
+       1. HERO COMPACTO
+       ========================= -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-navy via-[#16364F] to-navy-light text-white py-14 sm:py-20 px-4 sm:px-6">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/15 blur-3xl"></div>
+    <div class="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8">
+        <span class="inline-block rounded-full bg-gold/20 border border-gold/40 text-[#F3D06E] text-xs font-semibold uppercase tracking-wider px-4 py-1.5 mb-5">
+          Curso Especializado • Masterclasses en Vivo
+        </span>
+        <!-- !text-white evita que global.css (h1 { color: var(--color-primary) }) oculte el título -->
+        <h1 class="!text-white text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-4">
+          Potencia tu visión empresarial en <span class="text-[#F3D06E]">Remates Judiciales</span>
+        </h1>
+        <p class="text-white/85 text-base sm:text-lg max-w-2xl leading-relaxed mb-7">
+          Incluso con tiempo limitado y sin complicaciones. Existe una estrategia superior para lograr inversiones rentables y seguras. Únete a nuestras próximas sesiones en vivo y guarda tu lugar directo en Google Calendar.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#agenda" class="inline-flex items-center justify-center rounded-xl bg-gold hover:bg-gold-dark text-white font-bold text-sm px-6 py-3.5 transition shadow-lg">
+            Ver próximas masterclasses
+          </a>
+          <a href="#objetivos" class="inline-flex items-center justify-center rounded-xl border border-white/35 hover:bg-white/10 text-white font-semibold text-sm px-6 py-3.5 transition">
+            Qué aprenderás
+          </a>
+        </div>
+      </div>
+
+      <!-- Reloj / Zona horaria de referencia -->
+      <div class="lg:col-span-4">
+        <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#F3D06E] mb-2">Horario Oficial</p>
+          <p class="text-2xl font-extrabold text-white mb-1">Hora Arequipa, Perú</p>
+          <p id="peruClock" class="text-sm text-white/80 mb-4">Cargando hora local (PET, UTC-5)...</p>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-xl bg-white/10 p-3">
+              <p id="statProximas" class="text-2xl font-extrabold text-emerald-300">0</p>
+              <p class="text-[11px] text-white/75 font-semibold">Próximas</p>
+            </div>
+            <div class="rounded-xl bg-white/10 p-3">
+              <p id="statDadas" class="text-2xl font-extrabold text-white/85">0</p>
+              <p class="text-[11px] text-white/75 font-semibold">Ya realizadas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+
+    <!-- =========================
+         2. AGENDA: PRÓXIMAS vs. YA DADAS
+         ========================= -->
+    <section id="agenda">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-gold font-bold text-xs uppercase tracking-widest">Calendario Dinámico</span>
+          <h2 class="!text-navy text-2xl sm:text-3xl font-extrabold mt-1">Agenda de Capacitaciones</h2>
+          <p class="text-slate-600 text-sm mt-1">
+            Las sesiones se clasifican automáticamente comparando su fecha con el horario global de Perú (<span class="font-semibold">UTC-5</span>).
+          </p>
+        </div>
+
+        <!-- Pestañas Próximas / Ya dadas -->
+        <div class="inline-flex rounded-xl bg-slate-200/70 p-1 self-start sm:self-auto" role="tablist" aria-label="Filtrar capacitaciones">
+          <button type="button" id="tabProximas" class="agenda-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-bold bg-navy text-white transition">
+            Próximas
+          </button>
+          <button type="button" id="tabDadas" class="agenda-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-navy transition">
+            Ya realizadas
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenedor de tarjetas -->
+      <div id="eventsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Estado vacío -->
+      <div id="eventsEmpty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <p class="text-navy font-bold text-lg mb-1">No hay sesiones en esta categoría por ahora</p>
+        <p class="text-slate-500 text-sm">Pronto publicaremos nuevas fechas desde la base de datos.</p>
+      </div>
+    </section>
+
+    <!-- =========================
+         3. OBJETIVOS DEL CURSO ESPECIALIZADO
+         ========================= -->
+    <section id="objetivos" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
+      <div class="max-w-2xl mb-8">
+        <span class="text-gold font-bold text-xs uppercase tracking-widest">Curso Especializado</span>
+        <h2 class="!text-navy text-2xl sm:text-3xl font-extrabold mt-1 mb-2">Objetivos del Curso</h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Todo lo que necesitas dominar para invertir en remates judiciales con respaldo legal y crecimiento patrimonial sólido.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="group rounded-2xl bg-surface border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" alt="Identificar una propiedad atractiva" loading="lazy" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x320/0F2537/F3D06E?text=01'">
+          <div class="p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-navy text-[#F3D06E] font-bold text-xs items-center justify-center mb-2">01</span>
+            <p class="font-semibold text-navy text-sm leading-snug">Identificar una propiedad atractiva para participar.</p>
+          </div>
+        </div>
+        <div class="group rounded-2xl bg-surface border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80" alt="Lectura correcta de títulos y partidas" loading="lazy" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x320/0F2537/F3D06E?text=02'">
+          <div class="p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-navy text-[#F3D06E] font-bold text-xs items-center justify-center mb-2">02</span>
+            <p class="font-semibold text-navy text-sm leading-snug">Realizar una lectura correcta de títulos y partidas.</p>
+          </div>
+        </div>
+        <div class="group rounded-2xl bg-surface border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="Verificar edicto judicial" loading="lazy" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x320/0F2537/F3D06E?text=03'">
+          <div class="p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-navy text-[#F3D06E] font-bold text-xs items-center justify-center mb-2">03</span>
+            <p class="font-semibold text-navy text-sm leading-snug">Verificar si el edicto judicial contiene la información correcta.</p>
+          </div>
+        </div>
+        <div class="group rounded-2xl bg-surface border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" alt="Inscripciones y remate" loading="lazy" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x320/0F2537/F3D06E?text=04'">
+          <div class="p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-navy text-[#F3D06E] font-bold text-xs items-center justify-center mb-2">04</span>
+            <p class="font-semibold text-navy text-sm leading-snug">Lograr el remate y realizar tus inscripciones.</p>
+          </div>
+        </div>
+        <div class="group rounded-2xl bg-surface border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80" alt="Puja exitosa en remates" loading="lazy" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x320/0F2537/F3D06E?text=05'">
+          <div class="p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-navy text-[#F3D06E] font-bold text-xs items-center justify-center mb-2">05</span>
+            <p class="font-semibold text-navy text-sm leading-snug">Realizar la puja en forma exitosa en los remates.</p>
+          </div>
+        </div>
+        <div class="group rounded-2xl bg-surface border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80" alt="Negociar antes de un remate judicial" loading="lazy" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x320/0F2537/F3D06E?text=06'">
+          <div class="p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-navy text-[#F3D06E] font-bold text-xs items-center justify-center mb-2">06</span>
+            <p class="font-semibold text-navy text-sm leading-snug">Negociar y comprar antes de un remate judicial.</p>
+          </div>
+        </div>
+        <div class="group rounded-2xl bg-surface border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=600&q=80" alt="Solicitar Auto de adjudicación" loading="lazy" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x320/0F2537/F3D06E?text=07'">
+          <div class="p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-navy text-[#F3D06E] font-bold text-xs items-center justify-center mb-2">07</span>
+            <p class="font-semibold text-navy text-sm leading-snug">Solicitar al juzgado el Auto de adjudicación.</p>
+          </div>
+        </div>
+        <div class="group rounded-2xl bg-surface border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Remodelar y vender la propiedad" loading="lazy" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x320/0F2537/F3D06E?text=08'">
+          <div class="p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-navy text-[#F3D06E] font-bold text-xs items-center justify-center mb-2">08</span>
+            <p class="font-semibold text-navy text-sm leading-snug">Aplicar tips para remodelar y vender la propiedad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         4. PILARES DE VALOR
+         ========================= -->
+    <section class="grid md:grid-cols-3 gap-6">
+      <div class="group rounded-2xl bg-navy text-white overflow-hidden shadow-md">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Altas rentabilidades en remates" loading="lazy" class="w-full h-40 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/700x320/1B3B56/F3D06E?text=Rentabilidad'">
+        <div class="p-6">
+          <p class="text-[#F3D06E] text-xs font-bold uppercase tracking-wider mb-2">Oportunidad Real</p>
+          <h3 class="!text-white font-bold text-lg mb-2">Altas rentabilidades</h3>
+          <p class="text-white/80 text-sm leading-relaxed">Los remates judiciales permiten adquirir inmuebles por debajo del valor comercial con análisis previo.</p>
+        </div>
+      </div>
+      <div class="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=700&q=80" alt="Inversión con respaldo legal" loading="lazy" class="w-full h-40 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/700x320/0F2537/F3D06E?text=Seguridad+Legal'">
+        <div class="p-6">
+          <p class="text-gold-dark text-xs font-bold uppercase tracking-wider mb-2">Seguridad</p>
+          <h3 class="!text-navy font-bold text-lg mb-2">Inversión con respaldo legal</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Aprende a leer expedientes, edictos y partidas registrales para minimizar riesgos en cada etapa.</p>
+        </div>
+      </div>
+      <div class="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=700&q=80" alt="Crecimiento patrimonial sólido" loading="lazy" class="w-full h-40 object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/700x320/0F2537/F3D06E?text=Patrimonio'">
+        <div class="p-6">
+          <p class="text-gold-dark text-xs font-bold uppercase tracking-wider mb-2">Estrategia</p>
+          <h3 class="!text-navy font-bold text-lg mb-2">Crecimiento patrimonial sólido</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Desde la adjudicación hasta la entrega física, remodelación y venta o alquiler rentable.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../general/js/header.js"></script>
+  <script src="../general/js/footer.js"></script>
+  <script>
+    // =========================================================================
+    // DATOS DE MUESTRA (Luego se reemplaza por consulta a Supabase / BD)
+    // Cada evento trae fecha ISO en hora Perú (-05:00) y enlace de Google Calendar
+    // =========================================================================
+    const CAPACITACIONES = [
+      {
+        id: 'CAP-01',
+        title: 'Masterclass: Lectura de Partidas Registrales y Edictos',
+        type: 'Masterclass en vivo',
+        modality: 'Google Meet / Online',
+        startISO: '2027-01-16T19:00:00-05:00',
+        endISO: '2027-01-16T21:00:00-05:00',
+        description: 'Aprende a detectar cargas, gravámenes y errores en edictos judiciales antes de arriesgar tu capital.',
+        speaker: 'Dr. Edgar Vilca',
+        calendarUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      },
+      {
+        id: 'CAP-02',
+        title: 'Estrategias de Puja Exitosa en REMAJU',
+        type: 'Taller práctico',
+        modality: 'Google Meet / Online',
+        startISO: '2027-01-30T18:30:00-05:00',
+        endISO: '2027-01-30T20:30:00-05:00',
+        description: 'Cómo fijar tu tope de puja, calcular rentabilidad real y evitar sobrepagar en remates judiciales.',
+        speaker: 'Dr. Edgar Vilca',
+        calendarUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      },
+      {
+        id: 'CAP-03',
+        title: 'Compra Directa antes del Remate y Auto de Adjudicación',
+        type: 'Masterclass en vivo',
+        modality: 'Presencial Arequipa + Online',
+        startISO: '2027-02-13T10:00:00-05:00',
+        endISO: '2027-02-13T12:00:00-05:00',
+        description: 'Negociación con propietarios y acreedores, solicitud de adjudicación y tips para remodelar y vender.',
+        speaker: 'Dr. Edgar Vilca',
+        calendarUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      },
+      {
+        id: 'CAP-04',
+        title: 'Introducción a los Remates Judiciales en Perú',
+        type: 'Masterclass',
+        modality: 'Online',
+        startISO: '2026-11-21T19:00:00-05:00',
+        endISO: '2026-11-21T20:30:00-05:00',
+        description: 'Sesión introductoria sobre el funcionamiento legal del REMAJU y oportunidades en Arequipa.',
+        speaker: 'Dr. Edgar Vilca',
+        calendarUrl: ''
+      },
+      {
+        id: 'CAP-05',
+        title: 'Errores Frecuentes al Evaluar un Inmueble en Remate',
+        type: 'Charla abierta',
+        modality: 'Online',
+        startISO: '2026-10-10T18:00:00-05:00',
+        endISO: '2026-10-10T19:30:00-05:00',
+        description: 'Revisión de casos reales y cómo evitar contingencias ocultas antes de postular.',
+        speaker: 'Dr. Edgar Vilca',
+        calendarUrl: ''
+      }
+    ];
+
+    const grid = document.getElementById('eventsGrid');
+    const emptyEl = document.getElementById('eventsEmpty');
+    const tabProximas = document.getElementById('tabProximas');
+    const tabDadas = document.getElementById('tabDadas');
+    const peruClock = document.getElementById('peruClock');
+
+    let currentTab = 'proximas';
+
+    // Reloj en vivo hora Arequipa / Lima (America/Lima)
+    function updateClock() {
+      const now = new Date();
+      peruClock.textContent = now.toLocaleString('es-PE', {
+        timeZone: 'America/Lima',
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit'
+      }) + ' (PET)';
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Formato de fecha y hora en zona horaria Arequipa / Perú
+    function formatEventDate(startISO, endISO) {
+      const start = new Date(startISO);
+      const end = new Date(endISO);
+      const dateStr = start.toLocaleDateString('es-PE', {
+        timeZone: 'America/Lima',
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+      const startTime = start.toLocaleTimeString('es-PE', {
+        timeZone: 'America/Lima',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      const endTime = end.toLocaleTimeString('es-PE', {
+        timeZone: 'America/Lima',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      return {
+        dateStr: dateStr.charAt(0).toUpperCase() + dateStr.slice(1),
+        timeStr: `${startTime} – ${endTime} (hora Arequipa)`
+      };
+    }
+
+    // Construye enlace directo de Google Calendar (si no viene ya pre-armado de la BD)
+    function buildGoogleCalendarUrl(ev) {
+      const fmt = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: ev.title,
+        dates: `${fmt(ev.startISO)}/${fmt(ev.endISO)}`,
+        details: `${ev.description} — Ponente: ${ev.speaker} (Vilca & Asociados).`,
+        location: ev.modality,
+        ctz: 'America/Lima'
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    function renderEvents() {
+      const now = Date.now();
+      const proximas = CAPACITACIONES
+        .filter((e) => new Date(e.endISO).getTime() >= now)
+        .sort((a, b) => new Date(a.startISO) - new Date(b.startISO));
+      const dadas = CAPACITACIONES
+        .filter((e) => new Date(e.endISO).getTime() < now)
+        .sort((a, b) => new Date(b.startISO) - new Date(a.startISO));
+
+      document.getElementById('statProximas').textContent = proximas.length;
+      document.getElementById('statDadas').textContent = dadas.length;
+
+      const list = currentTab === 'proximas' ? proximas : dadas;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      grid.innerHTML = list.map((ev) => {
+        const { dateStr, timeStr } = formatEventDate(ev.startISO, ev.endISO);
+        const isPast = currentTab === 'dadas';
+        const gcalLink = ev.calendarUrl && ev.calendarUrl.includes('dates=')
+          ? ev.calendarUrl
+          : buildGoogleCalendarUrl(ev);
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-6 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide ${isPast ? 'bg-slate-200 text-slate-600' : 'bg-emerald-100 text-emerald-700'}">
+                ${isPast ? 'Ya realizada' : 'Próxima'}
+              </span>
+              <span class="text-[11px] font-semibold text-gold-dark">${ev.type}</span>
+            </div>
+
+            <h3 class="!text-navy font-bold text-lg leading-snug mb-2">${ev.title}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">${ev.description}</p>
+
+            <div class="mt-auto space-y-2 text-xs text-slate-600 bg-surface rounded-xl border border-slate-100 p-3.5 mb-5">
+              <p class="font-semibold text-navy">${dateStr}</p>
+              <p>${timeStr}</p>
+              <p class="text-slate-500">${ev.modality} • ${ev.speaker}</p>
+            </div>
+
+            ${isPast
+              ? `<button type="button" disabled class="w-full rounded-xl bg-slate-100 text-slate-400 font-semibold text-xs py-3 cursor-not-allowed">Sesión finalizada</button>`
+              : `<a href="${gcalLink}" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gold hover:bg-gold-dark text-white font-bold text-xs py-3 px-4 transition shadow-sm">
+                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                   Unirme / Guardar en Google Calendar
+                 </a>`
+            }
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      const isProximas = tab === 'proximas';
+      tabProximas.className = isProximas
+        ? 'agenda-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-bold bg-navy text-white transition'
+        : 'agenda-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-navy transition';
+      tabDadas.className = !isProximas
+        ? 'agenda-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-bold bg-navy text-white transition'
+        : 'agenda-tab rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-navy transition';
+      renderEvents();
+    }
+
+    tabProximas.addEventListener('click', () => setTab('proximas'));
+    tabDadas.addEventListener('click', () => setTab('dadas'));
+
+    renderEvents();
+  </script>
+</body>
+</html>

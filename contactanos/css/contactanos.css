@@ -1,0 +1,200 @@
+/* ==========================================================================
+   ESTILOS EXCLUSIVOS DE CONTÁCTANOS
+   Sin duplicar reglas de general/css/global.css
+   ========================================================================== */
+
+:root {
+  --color-error: #DC2626;
+}
+
+body {
+  line-height: 1.6;
+}
+
+.btn--whatsapp {
+  background-color: var(--color-whatsapp);
+  color: var(--color-white);
+  width: 100%;
+  font-size: 1rem;
+}
+.btn--whatsapp:hover {
+  background-color: var(--color-whatsapp-hover);
+  transform: translateY(-1px);
+}
+
+.page-hero {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #16364F 100%);
+  color: var(--color-white);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+}
+
+.page-badge {
+  display: inline-block;
+  background-color: rgba(197, 155, 39, 0.2);
+  color: #F3D06E;
+  border: 1px solid rgba(197, 155, 39, 0.4);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.page-hero h1 {
+  color: var(--color-white);
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  margin-bottom: 0.65rem;
+}
+
+.page-hero p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.02rem;
+  max-width: 62ch;
+}
+
+.contact-section {
+  padding: clamp(2.75rem, 5vw, 4.5rem) 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.form-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.form-card__sub {
+  color: var(--color-text-muted);
+  font-size: 0.94rem;
+  margin-bottom: 1.5rem;
+}
+
+.va-field {
+  margin-bottom: 1.15rem;
+}
+
+.va-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-primary);
+}
+
+.va-req {
+  color: var(--color-error);
+}
+
+.va-input,
+.va-select,
+.va-textarea {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  transition: border-color var(--transition);
+}
+
+.va-input:focus,
+.va-select:focus,
+.va-textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.va-helper {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+.va-helper--error {
+  color: var(--color-error);
+  font-weight: 500;
+}
+
+.form-privacy-note {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-top: 0.85rem;
+  text-align: center;
+}
+
+.form-privacy-note a {
+  color: var(--color-accent-hover);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.info-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.info-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+  margin-bottom: 0.65rem;
+  color: var(--color-primary);
+}
+
+.info-card__title svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.info-card p {
+  font-size: 0.94rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.info-card p:last-child {
+  margin-bottom: 0;
+}
+
+.info-card a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.info-card a:hover {
+  color: var(--color-accent-hover);
+}
+
+@media (max-width: 920px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
